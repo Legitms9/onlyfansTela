@@ -13,6 +13,7 @@
   --primary-dark: #0091c7;
   --primary-soft: #e6f7fe;
   --pink: #ff3d81;          /* linha de destaque */
+  --pink-soft: #fff1f6;     /* fundo da barra de destaque */
   --ok: #22c55e;
   --danger: #e5484d;
 }
@@ -47,7 +48,7 @@ img { display: block; }
   .app-frame { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
 }
 
-.container { max-width: 960px; margin: 0 auto; padding: 16px 14px; }
+.container { max-width: 960px; margin: 0 auto; padding: 16px; }
 
 /* ---------- Topbar ---------- */
 .navbar {
@@ -134,8 +135,15 @@ img { display: block; }
 .online { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
 .online .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
 
-.promo-line { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--pink); }
-.promo-line a { color: var(--pink); text-decoration: underline; }
+/* barra de destaque: texto + link lado a lado, "Saiba Mais" nunca quebra no meio */
+.promo-line {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 0 0 10px; padding: 9px 12px;
+  background: var(--pink-soft); border: 1px solid #ffd9e7; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--pink);
+}
+.promo-text { flex: 1 1 auto; min-width: 0; }
+.promo-line a { flex: 0 0 auto; white-space: nowrap; color: var(--pink); font-weight: 700; text-decoration: underline; }
 .bio { margin: 0 0 12px; line-height: 1.5; font-size: 14.5px; }
 .stats { display: flex; gap: 16px; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
 .stats strong { color: var(--text); }
@@ -174,7 +182,7 @@ img { display: block; }
 .tabs button.active { color: var(--text); border-bottom-color: var(--primary); }
 
 /* ---------- Feed (cartões) ---------- */
-.feed { padding: 0 12px 90px; }
+.feed { padding: 0 16px 90px; }
 .feed-list { display: flex; flex-direction: column; gap: 10px; }
 /* post + banner do mesmo bloco: espaçamento consistente, sem colisão */
 .feed-item { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

@@ -95,7 +95,7 @@ export default function Profile() {
 
         {/* linha de destaque rosa */}
         <p className="promo-line">
-          {profile.promo.text}{' '}
+          <span className="promo-text">{profile.promo.text}</span>
           <a href={profile.promo.link}>{profile.promo.linkLabel}</a>
         </p>
 
