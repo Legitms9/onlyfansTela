@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/Auth.jsx';
 import { profile, site } from '../config.js';
 import { getStripe } from '../lib/stripe.js';
+import { createCheckoutSession } from '../lib/checkout.js';
 import PageHeader from '../components/PageHeader.jsx';
 import { formatMoney } from '../lib/format.js';
 
@@ -26,20 +27,7 @@ export default function Checkout() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/create-checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: `${site.name} — ${plan.label}`,
-          amount: plan.amount,
-          currency: site.currency,
-          successUrl: window.location.origin + site.successPath,
-          cancelUrl: window.location.origin + site.cancelPath,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Falha ao criar checkout');
+      const sessionId = await createCheckoutSession(plan);
 
       const stripe = await getStripe();
       if (!stripe) {
@@ -49,7 +37,7 @@ export default function Checkout() {
       }
 
       const { error: stripeError } = await stripe.redirectToCheckout({
-        sessionId: data.id,
+        sessionId,
       });
       if (stripeError) throw stripeError;
     } catch (e) {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { profile, site } from '../config.js';
+import { profile } from '../config.js';
 import { getStripe } from '../lib/stripe.js';
+import { createCheckoutSession } from '../lib/checkout.js';
 import { formatMoney } from '../lib/format.js';
 
 // Painel deslizante (bottom sheet) de assinatura.
@@ -16,25 +17,13 @@ export default function SubscribeSheet({ onClose }) {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/create-checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: `${site.name} — ${plan.label}`,
-          amount: plan.amount,
-          currency: site.currency,
-          successUrl: window.location.origin + site.successPath,
-          cancelUrl: window.location.origin + site.cancelPath,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Falha ao criar checkout');
+      const sessionId = await createCheckoutSession(plan);
 
       const stripe = await getStripe();
       if (!stripe) {
         throw new Error('Configure a chave pública do Stripe em src/config.js.');
       }
-      const { error: stripeError } = await stripe.redirectToCheckout({ sessionId: data.id });
+      const { error: stripeError } = await stripe.redirectToCheckout({ sessionId });
       if (stripeError) throw stripeError;
     } catch (e) {
       setError(e.message);
