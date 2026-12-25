@@ -86,6 +86,7 @@ export default function Profile() {
 
         <p className="joined">
           Entrou em {profile.joined}
+          {profile.location && <> · {profile.location}</>}
           {profile.online && (
             <>
               {' '}· <span className="online"><i className="dot" />Online agora</span>
@@ -106,6 +107,15 @@ export default function Profile() {
           <span><strong>{profile.stats.photos}</strong> mídias</span>
           <span><strong>{profile.stats.videos}</strong> vídeos</span>
         </div>
+
+        {/* etiquetas de conteúdo (opcional: deixe tags: [] pra esconder) */}
+        {profile.tags?.length > 0 && (
+          <div className="tag-row">
+            {profile.tags.map((t) => (
+              <span className="tag" key={t}>{t}</span>
+            ))}
+          </div>
+        )}
 
         {/* ===== Card de assinatura (estilo painel direito da referência) ===== */}
         <section className="subscription-card">

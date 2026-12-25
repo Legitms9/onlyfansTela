@@ -149,9 +149,17 @@ img { display: block; }
 }
 .promo-text { flex: 1 1 auto; min-width: 0; }
 .promo-line a { flex: 0 0 auto; white-space: nowrap; color: var(--pink); font-weight: 700; text-decoration: underline; }
-.bio { margin: 0 0 12px; line-height: 1.5; font-size: 14.5px; }
+.bio { margin: 0 0 12px; line-height: 1.5; font-size: 14.5px; white-space: pre-line; }
 .stats { display: flex; gap: 16px; color: var(--muted); font-size: 13px; margin-bottom: 16px; }
 .stats strong { color: var(--text); }
+
+/* etiquetas de conteudo do perfil */
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 16px; }
+.tag {
+  font-size: 12px; font-weight: 600; color: var(--primary-dark);
+  background: var(--primary-soft); border: 1px solid #cdeefc;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
 
 /* ---------- Card de assinatura ---------- */
 .subscription-card {
