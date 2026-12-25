@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="hsl(340,70%,55%)"/>
+    <stop offset="1" stop-color="hsl(380,70%,42%)"/>
+  </linearGradient></defs>
+  <rect width="600" height="600" fill="url(#g2)"/>
+  <text x="300" y="320" font-family="sans-serif" font-size="46" fill="rgba(255,255,255,0.92)" text-anchor="middle" font-weight="700">Post 3</text>
+</svg>
