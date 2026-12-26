@@ -1,0 +1,6 @@
+# Copiado para dentro de dist/ pelo Vite (publica junto com o site).
+# Serve como seguro de vida caso o site seja publicado como estatico puro,
+# sem o netlify.toml ser lido.
+
+/api/create-checkout  /.netlify/functions/create-checkout  200
+/*  /index.html  200
